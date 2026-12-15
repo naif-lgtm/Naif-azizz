@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#845ef7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="حجرة ورقة مقص">
+  <title>حجرة ورقة مقص</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <span class="floater f1">⭐</span>
+    <span class="floater f2">🎈</span>
+    <span class="floater f3">🌟</span>
+    <span class="floater f4">🎀</span>
+  </div>
+
+  <div class="shell">
+    <header class="top">
+      <div class="logo-row" aria-hidden="true">🪨 📄 ✂️</div>
+      <h1>حجرة ورقة مقص</h1>
+      <p class="tag">كل واحد يلعب على جهازه</p>
+      <p class="credit">
+        <span class="spark" aria-hidden="true">⭐</span>
+        <span class="credit-text">صُنعت بواسطة عبد العزيز الزامل</span>
+        <span class="spark" aria-hidden="true">🎮</span>
+      </p>
+    </header>
+
+    <main>
+      <div id="net" class="net" hidden>لحظة، نتصل...</div>
+
+      <section id="view-home" data-view>
+        <div class="panel">
+          <p id="home-note" class="alert" hidden></p>
+          <p class="rule">أول واحد يوصل ٣ يفوز</p>
+          <button type="button" class="big-btn start" id="go-create">
+            <span aria-hidden="true">✨</span>
+            ابدأ غرفة جديدة
+          </button>
+          <button type="button" class="big-btn join" id="go-join">
+            <span aria-hidden="true">🚪</span>
+            ادخل غرفة
+          </button>
+        </div>
+      </section>
+
+      <section id="view-create" data-view hidden>
+        <form id="create-form" class="panel" novalidate>
+          <label class="ask" for="create-name">ما اسمك؟</label>
+          <input id="create-name" name="name" maxlength="16" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="اسمك">
+          <p id="create-error" class="alert" hidden></p>
+          <button class="big-btn start" id="create-submit" type="submit">يلا نبدأ</button>
+          <button class="text-btn" id="create-back" type="button">رجوع</button>
+        </form>
+      </section>
+
+      <section id="view-join" data-view hidden>
+        <form id="join-form" class="panel" novalidate>
+          <label class="ask" for="join-code">كود الغرفة</label>
+          <input id="join-code" class="code-input" name="code" inputmode="numeric" maxlength="4" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="••••" dir="ltr">
+          <label class="ask" for="join-name">اسمك</label>
+          <input id="join-name" name="name" maxlength="16" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="اسمك">
+          <div id="join-alert" hidden>
+            <div class="alert-emoji" aria-hidden="true" id="join-emoji">😊</div>
+            <p id="join-error" class="alert" role="alert"></p>
+          </div>
+          <button class="big-btn join" id="join-submit" type="submit">يلا ادخل</button>
+          <button class="text-btn" id="join-back" type="button">رجوع</button>
+        </form>
+      </section>
+
+      <section id="view-recover" data-view hidden>
+        <div class="panel center-copy">
+          <div class="big-emoji" aria-hidden="true">🎈</div>
+          <h2>لحظة...</h2>
+          <p>نرجع للغرفة</p>
+        </div>
+      </section>
+
+      <section id="view-room" data-view hidden>
+        <div id="room"></div>
+      </section>
+
+      <div id="live" class="sr-only" aria-live="polite"></div>
+      <noscript><p class="banner">افتح اللعبة بمتصفح محدّث</p></noscript>
+    </main>
+
+    <footer class="site-foot">
+      <p class="credit credit-foot">
+        <span class="spark" aria-hidden="true">⭐</span>
+        <span class="credit-text">صُنعت بواسطة عبد العزيز الزامل</span>
+        <span class="spark" aria-hidden="true">🎮</span>
+      </p>
+    </footer>
+  </div>
+
+  <button type="button" id="sound-btn" class="sound" aria-pressed="false" aria-label="الصوت مطفي">صوت</button>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div id="fx" aria-hidden="true"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

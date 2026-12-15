@@ -1,0 +1,21 @@
+{
+  "name": "hajra-waraqa-maqas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "حجرة ورقة مقص — لعبة بسيطة لطفلين على الآيباد",
+  "scripts": {
+    "start": "node server.js",
+    "test:e2e": "node scripts/e2e.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  }
+}

@@ -8,7 +8,7 @@ import { chromium, devices, webkit } from 'playwright';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.PORT) || 4173;
 const BASE = `http://127.0.0.1:${PORT}`;
-const CREDIT = 'صُنعت بواسطة عبد العزيز الزامل';
+const CREDIT = 'صُنعت بواسطة عبدالعزيز نايف الزامل';
 const shots = '/opt/cursor/artifacts';
 const engine = process.env.BROWSER === 'webkit' ? webkit : chromium;
 

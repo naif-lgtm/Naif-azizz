@@ -45,7 +45,7 @@ await page.waitForFunction(() => {
   const ball = g && g.balls && g.balls[0];
   return ball && ball.y > 220 && ball.y < 460;
 }, { timeout: 12000 });
-await page.waitForTimeout(180);
+await page.waitForTimeout(520);
 await page.screenshot({ path: path.join(outDir, 'gameplay.png'), fullPage: false });
 
 const homeText = await page.locator('body').innerText();

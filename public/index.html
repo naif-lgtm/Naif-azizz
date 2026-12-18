@@ -6,9 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="theme-color" content="#f6dce8" />
+  <meta name="theme-color" content="#49d6ff" />
   <title>لعبة ٢</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23cbb6ea'/%3E%3Ccircle cx='23' cy='28' r='3.2' fill='%233b2a4a'/%3E%3Ccircle cx='41' cy='28' r='3.2' fill='%233b2a4a'/%3E%3Cpath d='M24 40c4 5 12 5 16 0' fill='none' stroke='%233b2a4a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 58c4 6 3 10 0 10s-4-4 0-10' fill='%23ffe14a'/%3E%3Crect x='24' y='20' width='16' height='30' rx='8' fill='%23ff6a1a'/%3E%3Cpath d='M26 22l6-14 6 14z' fill='%23ff2d6a'/%3E%3Ccircle cx='32' cy='34' r='5' fill='%237cf6ff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
@@ -29,17 +29,16 @@
       <header class="hero">
         <div class="hero-ball" aria-hidden="true">
           <svg viewBox="0 0 80 80" width="72" height="72">
-            <circle cx="40" cy="40" r="34" fill="#cbb6ea"/>
-            <circle cx="40" cy="40" r="34" fill="url(#shine)" opacity=".35"/>
-            <circle cx="29" cy="34" r="4" fill="#3b2a4a"/>
-            <circle cx="51" cy="34" r="4" fill="#3b2a4a"/>
-            <path d="M30 50c6 8 14 8 20 0" fill="none" stroke="#3b2a4a" stroke-width="3" stroke-linecap="round"/>
-            <defs>
-              <radialGradient id="shine" cx="30%" cy="28%" r="70%">
-                <stop offset="0" stop-color="#fff"/>
-                <stop offset="1" stop-color="#cbb6ea" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
+            <path d="M40 66c5 7 3 12 0 12s-5-5 0-12" fill="#ffb703"/>
+            <path d="M40 68c2.4 4 1.6 7 0 7s-2.4-3 0-7" fill="#fff4a8"/>
+            <path d="M30 36l-12 16h12z" fill="#ffe14a"/>
+            <path d="M50 36l12 16H50z" fill="#ffe14a"/>
+            <rect x="30" y="24" width="20" height="36" rx="10" fill="#ff6a1a"/>
+            <path d="M32 26l8-16 8 16z" fill="#ff2d6a"/>
+            <circle cx="40" cy="40" r="7" fill="#7cf6ff" stroke="#fff" stroke-width="1.5"/>
+            <circle cx="37.5" cy="38.5" r="1.3" fill="#1b2a78"/>
+            <circle cx="42.5" cy="38.5" r="1.3" fill="#1b2a78"/>
+            <path d="M36.5 43c2 2 5 2 7 0" fill="none" stroke="#1b2a78" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
         </div>
         <h1>لعبة ٢</h1>
@@ -81,23 +80,25 @@
       </div>
 
       <div class="choice-block">
-        <h2>شكل الكورة</h2>
-        <div class="skins" role="group" aria-label="شكل الكورة">
-          <button type="button" class="skin-btn active" data-skin="smile" aria-label="كورة مبتسمة">
-            <span class="skin-preview smile"></span>
-            مبتسمة
-          </button>
-          <button type="button" class="skin-btn" data-skin="football" aria-label="كورة قدم">
-            <span class="skin-preview football">⚽</span>
-            قدم
-          </button>
-          <button type="button" class="skin-btn" data-skin="star" aria-label="كورة نجمة">
-            <span class="skin-preview skin-star" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18">
-                <polygon points="12,2 14.9,8.6 22,9.2 16.8,14 18.4,21 12,17.4 5.6,21 7.2,14 2,9.2 9.1,8.6" fill="#f0c14a"/>
-              </svg>
+        <h2>شكل الصاروخ</h2>
+        <div class="skins" role="group" aria-label="شكل الصاروخ">
+          <button type="button" class="skin-btn active" data-skin="smile" aria-label="صاروخ ناري">
+            <span class="skin-preview rocket-fire" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21c1.4 1.6 1 3 0 3s-1.4-1.4 0-3" fill="#fff4a8"/><path d="M8 9h8v8a4 4 0 0 1-8 0z" fill="#fff"/><path d="M9.2 9.2 12 4l2.8 5.2z" fill="#fff"/><circle cx="12" cy="13" r="1.5" fill="#1b2a78"/></svg>
             </span>
-            <span class="skin-label">نجمة</span>
+            <span class="skin-label">صاروخ ناري</span>
+          </button>
+          <button type="button" class="skin-btn" data-skin="football" aria-label="صاروخ أزرق">
+            <span class="skin-preview rocket-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21c1.4 1.6 1 3 0 3s-1.4-1.4 0-3" fill="#b8f6ff"/><path d="M8 9h8v8a4 4 0 0 1-8 0z" fill="#fff"/><path d="M9.2 9.2 12 4l2.8 5.2z" fill="#fff"/><circle cx="12" cy="13" r="1.5" fill="#1b2a78"/></svg>
+            </span>
+            <span class="skin-label">صاروخ أزرق</span>
+          </button>
+          <button type="button" class="skin-btn" data-skin="star" aria-label="صاروخ ذهبي">
+            <span class="skin-preview rocket-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21c1.4 1.6 1 3 0 3s-1.4-1.4 0-3" fill="#fff"/><path d="M8 9h8v8a4 4 0 0 1-8 0z" fill="#fff"/><path d="M9.2 9.2 12 4l2.8 5.2z" fill="#fff"/><circle cx="12" cy="13" r="1.5" fill="#7a3cff"/></svg>
+            </span>
+            <span class="skin-label">صاروخ ذهبي</span>
           </button>
         </div>
       </div>

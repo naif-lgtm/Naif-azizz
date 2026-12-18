@@ -1,6 +1,11 @@
 (function (global) {
   const ARENA_W = 360;
   const ARENA_H = 640;
+  let uiLang = 'ar';
+
+  function arabicDigits(n) {
+    return String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d] || d);
+  }
 
   function lerp(a, b, t) {
     return a + (b - a) * t;
@@ -81,31 +86,34 @@
 
   const ROCKETS = {
     smile: {
-      body0: '#fff4b0',
+      body0: '#fff1a0',
       body1: '#ff8a1a',
       body2: '#ff3b1f',
-      nose: '#ff2d6a',
+      nose: '#ff2d55',
       fin: '#ffe14a',
+      fin2: '#ff7a18',
       window: '#7cf6ff',
       flame: ['#fff7c2', '#ffd23a', '#ff6a00', '#ff1744'],
     },
     football: {
-      body0: '#e8fbff',
-      body1: '#3ecbff',
-      body2: '#1a6dff',
-      nose: '#7a3cff',
-      fin: '#3dffc2',
+      body0: '#e7fbff',
+      body1: '#3ad4ff',
+      body2: '#1560ff',
+      nose: '#b8f6ff',
+      fin: '#7af0ff',
+      fin2: '#1a6dff',
       window: '#fff4a8',
-      flame: ['#ffffff', '#b8f6ff', '#3d8bff', '#7a3cff'],
+      flame: ['#fff7c2', '#ffd23a', '#ff6a00', '#ff3b1f'],
     },
     star: {
-      body0: '#fff8d6',
+      body0: '#fff6c2',
       body1: '#ffd23a',
       body2: '#ff9f1c',
-      nose: '#ff4d8d',
-      fin: '#7b4dff',
-      window: '#b6ff73',
-      flame: ['#ffffff', '#ffe566', '#ff9f1c', '#ff3d8a'],
+      nose: '#ff7a18',
+      fin: '#ffe14a',
+      fin2: '#ff5a12',
+      window: '#7cf6ff',
+      flame: ['#ffffff', '#ffe566', '#ff8a00', '#ff3d00'],
     },
   };
 
@@ -120,8 +128,9 @@
       const next = trail[Math.min(trail.length - 1, i + 1)];
       const a = (i + 1) / trail.length;
       const ang = Math.atan2(next.y - p.y, next.x - p.x);
+      const bulk = ball.skin === 'star' ? 1.4 : ball.skin === 'football' ? 0.72 : 1;
       const flick = 0.78 + Math.sin(time * 34 + i * 1.3) * 0.2;
-      const rad = ball.r * (0.28 + a * 0.85) * flick;
+      const rad = ball.r * (0.28 + a * 0.85) * flick * bulk;
       ctx.globalAlpha = 0.12 + a * 0.72;
       ctx.fillStyle = a > 0.72 ? pal.flame[0] : a > 0.4 ? pal.flame[1] : pal.flame[2];
       ctx.beginPath();
@@ -138,84 +147,187 @@
     ctx.globalAlpha = 1;
   }
 
-  function drawRocket(ctx, ball, angle, time) {
-    const pal = rocketPalette(ball.skin);
-    const r = ball.r;
+  function drawExhaust(ctx, r, time, pal, reach, spread) {
     const flick = 0.78 + Math.sin(time * 42) * 0.16 + Math.sin(time * 73) * 0.08;
-    ctx.save();
-    ctx.translate(ball.x, ball.y);
-    ctx.rotate(angle);
-
+    const len = reach * flick;
     ctx.beginPath();
-    ctx.moveTo(-r * 0.62, -r * 0.42);
-    ctx.quadraticCurveTo(-r * (1.85 * flick), -r * 0.08, -r * (2.15 * flick), 0);
-    ctx.quadraticCurveTo(-r * (1.85 * flick), r * 0.08, -r * 0.62, r * 0.42);
-    ctx.quadraticCurveTo(-r * 0.95, 0, -r * 0.62, -r * 0.42);
+    ctx.moveTo(-r * 0.15, -spread);
+    ctx.quadraticCurveTo(-len, -spread * 0.2, -len * 1.08, 0);
+    ctx.quadraticCurveTo(-len, spread * 0.2, -r * 0.15, spread);
+    ctx.quadraticCurveTo(-r * 0.55, 0, -r * 0.15, -spread);
     ctx.fillStyle = pal.flame[3];
     ctx.fill();
     ctx.beginPath();
-    ctx.moveTo(-r * 0.5, -r * 0.26);
-    ctx.quadraticCurveTo(-r * (1.35 * flick), 0, -r * 0.5, r * 0.26);
-    ctx.quadraticCurveTo(-r * 0.78, 0, -r * 0.5, -r * 0.26);
+    ctx.moveTo(-r * 0.05, -spread * 0.62);
+    ctx.quadraticCurveTo(-len * 0.72, 0, -r * 0.05, spread * 0.62);
+    ctx.quadraticCurveTo(-r * 0.4, 0, -r * 0.05, -spread * 0.62);
     ctx.fillStyle = pal.flame[1];
     ctx.fill();
     ctx.beginPath();
-    ctx.moveTo(-r * 0.42, -r * 0.12);
-    ctx.quadraticCurveTo(-r * (0.95 * flick), 0, -r * 0.42, r * 0.12);
+    ctx.moveTo(r * 0.02, -spread * 0.28);
+    ctx.quadraticCurveTo(-len * 0.42, 0, r * 0.02, spread * 0.28);
     ctx.fillStyle = pal.flame[0];
     ctx.fill();
+  }
 
+  function drawRocketFace(ctx, x, y, s) {
+    ctx.fillStyle = '#1b2a78';
+    ctx.beginPath();
+    ctx.arc(x - s * 0.28, y - s * 0.08, s * 0.16, 0, Math.PI * 2);
+    ctx.arc(x + s * 0.28, y - s * 0.08, s * 0.16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#1b2a78';
+    ctx.lineWidth = Math.max(1.1, s * 0.14);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(x, y + s * 0.12, s * 0.36, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+  }
+
+  function drawTiltedRocket(ctx, r, time, pal) {
+    drawExhaust(ctx, r, time, pal, r * 2.05, r * 0.42);
     ctx.fillStyle = pal.fin;
     ctx.beginPath();
-    ctx.moveTo(-r * 0.35, -r * 0.42);
-    ctx.lineTo(-r * 0.72, -r * 0.95);
-    ctx.lineTo(r * 0.05, -r * 0.42);
+    ctx.moveTo(-r * 0.15, -r * 0.42);
+    ctx.lineTo(-r * 1.25, -r * 1.15);
+    ctx.lineTo(r * 0.42, -r * 0.38);
     ctx.closePath();
     ctx.fill();
+    ctx.fillStyle = pal.fin2;
     ctx.beginPath();
-    ctx.moveTo(-r * 0.35, r * 0.42);
-    ctx.lineTo(-r * 0.72, r * 0.95);
-    ctx.lineTo(r * 0.05, r * 0.42);
+    ctx.moveTo(-r * 0.05, r * 0.4);
+    ctx.lineTo(-r * 0.42, r * 0.78);
+    ctx.lineTo(r * 0.28, r * 0.42);
     ctx.closePath();
     ctx.fill();
-
     const body = ctx.createLinearGradient(0, -r, 0, r);
     body.addColorStop(0, pal.body0);
     body.addColorStop(0.45, pal.body1);
     body.addColorStop(1, pal.body2);
     ctx.fillStyle = body;
-    roundRect(ctx, -r * 0.72, -r * 0.48, r * 1.55, r * 0.96, r * 0.42);
-    ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.55)';
-    roundRect(ctx, -r * 0.2, -r * 0.38, r * 0.7, r * 0.16, r * 0.08);
-    ctx.fill();
-
-    ctx.fillStyle = pal.nose;
     ctx.beginPath();
-    ctx.moveTo(r * 0.62, -r * 0.4);
-    ctx.lineTo(r * 1.38, 0);
-    ctx.lineTo(r * 0.62, r * 0.4);
+    ctx.moveTo(-r * 0.55, -r * 0.28);
+    ctx.quadraticCurveTo(-r * 0.2, -r * 0.62, r * 0.55, -r * 0.48);
+    ctx.lineTo(r * 0.72, r * 0.22);
+    ctx.quadraticCurveTo(r * 0.1, r * 0.58, -r * 0.55, r * 0.36);
     ctx.closePath();
     ctx.fill();
-
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    ctx.beginPath();
+    ctx.ellipse(r * 0.05, -r * 0.28, r * 0.38, r * 0.1, -0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = pal.nose;
+    ctx.beginPath();
+    ctx.moveTo(r * 0.48, -r * 0.46);
+    ctx.lineTo(r * 1.45, -r * 0.18);
+    ctx.lineTo(r * 0.7, r * 0.28);
+    ctx.closePath();
+    ctx.fill();
     ctx.fillStyle = pal.window;
     ctx.beginPath();
-    ctx.arc(r * 0.12, 0, r * 0.3, 0, Math.PI * 2);
+    ctx.ellipse(r * 0.12, -r * 0.02, r * 0.28, r * 0.24, -0.45, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = '#ffffff';
+    ctx.strokeStyle = '#fff';
     ctx.lineWidth = 1.4;
     ctx.stroke();
-    ctx.fillStyle = '#1b2a78';
+    drawRocketFace(ctx, r * 0.1, -r * 0.02, r * 0.55);
+  }
+
+  function drawTallRocket(ctx, r, time, pal) {
+    drawExhaust(ctx, r, time, pal, r * 2.35, r * 0.22);
+    ctx.fillStyle = pal.fin;
     ctx.beginPath();
-    ctx.arc(r * 0.04, -r * 0.06, r * 0.055, 0, Math.PI * 2);
-    ctx.arc(r * 0.2, -r * 0.06, r * 0.055, 0, Math.PI * 2);
+    ctx.moveTo(-r * 0.15, -r * 0.2);
+    ctx.lineTo(-r * 0.85, -r * 0.72);
+    ctx.lineTo(r * 0.35, -r * 0.18);
+    ctx.closePath();
     ctx.fill();
-    ctx.strokeStyle = '#1b2a78';
-    ctx.lineWidth = Math.max(1.2, r * 0.06);
-    ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.arc(r * 0.12, r * 0.02, r * 0.12, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.moveTo(-r * 0.15, r * 0.2);
+    ctx.lineTo(-r * 0.85, r * 0.72);
+    ctx.lineTo(r * 0.35, r * 0.18);
+    ctx.closePath();
+    ctx.fill();
+    const body = ctx.createLinearGradient(0, -r, 0, r);
+    body.addColorStop(0, pal.body0);
+    body.addColorStop(0.5, pal.body1);
+    body.addColorStop(1, pal.body2);
+    ctx.fillStyle = body;
+    roundRect(ctx, -r * 0.85, -r * 0.24, r * 2.15, r * 0.48, r * 0.24);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    roundRect(ctx, -r * 0.2, -r * 0.18, r * 0.9, r * 0.07, r * 0.04);
+    ctx.fill();
+    ctx.fillStyle = pal.nose;
+    ctx.beginPath();
+    ctx.moveTo(r * 1.15, -r * 0.16);
+    ctx.lineTo(r * 2.35, 0);
+    ctx.lineTo(r * 1.15, r * 0.16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = pal.window;
+    ctx.shadowColor = '#fff4a8';
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.arc(r * 0.35, 0, r * 0.16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1.2;
     ctx.stroke();
+    drawRocketFace(ctx, r * 0.35, 0, r * 0.32);
+  }
+
+  function drawWideRocket(ctx, r, time, pal) {
+    drawExhaust(ctx, r, time, pal, r * 2.15, r * 0.72);
+    ctx.fillStyle = pal.fin;
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.2, -r * 0.55);
+    ctx.quadraticCurveTo(-r * 0.85, -r * 0.95, -r * 0.15, -r * 1.05);
+    ctx.quadraticCurveTo(r * 0.15, -r * 0.85, r * 0.25, -r * 0.5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.2, r * 0.55);
+    ctx.quadraticCurveTo(-r * 0.85, r * 0.95, -r * 0.15, r * 1.05);
+    ctx.quadraticCurveTo(r * 0.15, r * 0.85, r * 0.25, r * 0.5);
+    ctx.closePath();
+    ctx.fill();
+    const body = ctx.createLinearGradient(0, -r, 0, r);
+    body.addColorStop(0, pal.body0);
+    body.addColorStop(0.55, pal.body1);
+    body.addColorStop(1, pal.body2);
+    ctx.fillStyle = body;
+    roundRect(ctx, -r * 0.72, -r * 0.62, r * 1.55, r * 1.24, r * 0.58);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    roundRect(ctx, -r * 0.15, -r * 0.48, r * 0.7, r * 0.16, r * 0.08);
+    ctx.fill();
+    ctx.fillStyle = pal.nose;
+    ctx.beginPath();
+    ctx.moveTo(r * 0.62, -r * 0.42);
+    ctx.quadraticCurveTo(r * 1.25, 0, r * 0.62, r * 0.42);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = pal.window;
+    ctx.beginPath();
+    ctx.arc(r * 0.05, 0, r * 0.42, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    drawRocketFace(ctx, r * 0.05, 0, r * 0.7);
+  }
+
+  function drawRocket(ctx, ball, angle, time) {
+    const pal = rocketPalette(ball.skin);
+    const slant = ball.skin === 'smile' ? -0.52 : 0;
+    ctx.save();
+    ctx.translate(ball.x, ball.y);
+    ctx.rotate(angle + slant);
+    if (ball.skin === 'football') drawTallRocket(ctx, ball.r, time, pal);
+    else if (ball.skin === 'star') drawWideRocket(ctx, ball.r, time, pal);
+    else drawTiltedRocket(ctx, ball.r, time, pal);
     ctx.restore();
   }
 
@@ -390,7 +502,8 @@
     ctx.font = 'bold 11px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const label = p.type === 'wide' ? '↔' : p.type === 'multi' ? '●●' : 'درع';
+    const label = p.type === 'wide' ? '↔' : p.type === 'multi' ? '●●' : (uiLang === 'en' ? 'Shield' : 'درع');
+    ctx.font = p.type === 'shield' && uiLang === 'en' ? 'bold 8px sans-serif' : 'bold 11px sans-serif';
     ctx.fillText(label, 0, 1);
     ctx.restore();
   }
@@ -425,7 +538,7 @@
     ctx.fillStyle = '#7a1b78';
     ctx.font = 'bold 12px "Noto Sans Arabic", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('شريط طاقة الزعيم', arena.x + arena.w / 2, y + 26);
+    ctx.fillText(uiLang === 'en' ? 'Boss Energy' : 'شريط طاقة الزعيم', arena.x + arena.w / 2, y + 26);
   }
 
   function drawConfetti(ctx, bits, w, h) {
@@ -633,7 +746,7 @@
           const nearPaddle = (state.paddles || []).some((p) => Math.hypot(drawn.x - p.x, drawn.y - p.y) < p.w * 0.65 + drawn.r + 18);
           kicked = Math.abs(delta) > 0.5 && nearPaddle;
         }
-        if (jumped || kicked) spawnBoost(drawn.x, drawn.y, heading, pal);
+        if (jumped || kicked) spawnBoost(drawn.x, drawn.y, heading + (drawn.skin === 'smile' ? -0.52 : 0), pal);
         motion.set(ball.id, { x: drawn.x, y: drawn.y, vx: drawn.vx, vy: drawn.vy });
 
         const trail = trails.get(ball.id) || [];
@@ -645,7 +758,8 @@
         drawFlameTrail(ctx, trail, drawn, state.time || 0);
 
         if (exhaust.length < 110) {
-          const back = heading + Math.PI;
+          const slant = drawn.skin === 'smile' ? -0.52 : 0;
+          const back = heading + slant + Math.PI;
           const ox = Math.cos(back) * drawn.r * 1.15;
           const oy = Math.sin(back) * drawn.r * 1.15;
           const spark = Math.random() < 0.62;
@@ -707,15 +821,18 @@
       if (state.style === 'coop') {
         ctx.fillStyle = '#5b18e0';
         ctx.font = 'bold 16px "Noto Sans Arabic", sans-serif';
-        ctx.textAlign = 'right';
-        ctx.fillText(`كومبو ${state.combo || 0}`, ARENA_W - 18, 28);
+        const ltr = uiLang === 'en';
+        ctx.textAlign = ltr ? 'left' : 'right';
+        const combo = state.combo || 0;
+        ctx.fillText(ltr ? `Combo ${combo}` : `كومبو ${arabicDigits(combo)}`, ltr ? 18 : ARENA_W - 18, 28);
       }
 
       if (state.status === 'countdown') {
         ctx.fillStyle = '#5b18e0';
         ctx.font = 'bold 64px "Noto Sans Arabic", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(String(Math.ceil(state.countdown || 0) || 1), ARENA_W / 2, ARENA_H / 2);
+        const count = Math.ceil(state.countdown || 0) || 1;
+        ctx.fillText(uiLang === 'en' ? String(count) : arabicDigits(count), ARENA_W / 2, ARENA_H / 2);
       }
 
       ctx.restore();
@@ -735,7 +852,11 @@
       return view;
     }
 
-    return { resize, draw, toArena, view: () => view };
+    function setLanguage(next) {
+      uiLang = next === 'en' ? 'en' : 'ar';
+    }
+
+    return { resize, draw, toArena, setLanguage, view: () => view };
   }
 
   global.GameRender = { createRenderer, ARENA_W, ARENA_H };

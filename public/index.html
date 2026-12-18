@@ -25,7 +25,11 @@
   </div>
 
   <div id="app">
-    <section id="screen-home" class="screen active" aria-label="الشاشة الرئيسية">
+    <section id="screen-home" class="screen active" data-i18n-aria="homeAria" aria-label="الشاشة الرئيسية">
+      <div class="corner-tools">
+        <button type="button" class="tool-btn mute-btn" id="btn-mute-home" data-i18n-aria="mute" aria-label="كتم الصوت">🔊</button>
+        <button type="button" class="tool-btn lang-btn" id="btn-lang-home" data-i18n="langBtn" data-i18n-aria="langAria" aria-label="التبديل إلى الإنجليزية">🌐 EN</button>
+      </div>
       <header class="hero">
         <div class="hero-ball" aria-hidden="true">
           <svg viewBox="0 0 80 80" width="72" height="72">
@@ -41,165 +45,191 @@
             <path d="M36.5 43c2 2 5 2 7 0" fill="none" stroke="#1b2a78" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
         </div>
-        <h1>لعبة ٢</h1>
-        <p class="hero-sub">العب مع أصحابك على الآيباد — حرّك المضرب بإصبعك!</p>
+        <h1 data-i18n="title">لعبة ٢</h1>
+        <p class="hero-sub" data-i18n="subtitle">العب مع أصحابك على الآيباد — حرّك المضرب بإصبعك!</p>
       </header>
 
       <div class="choice-block level-card">
         <div class="block-head">
-          <h2>المستوى</h2>
-          <button type="button" class="auto-toggle active" id="btn-auto-level" aria-pressed="true">تقدّم تلقائي</button>
+          <h2 data-i18n="level">المستوى</h2>
+          <button type="button" class="auto-toggle active" id="btn-auto-level" data-i18n="auto" aria-pressed="true">تقدّم تلقائي</button>
         </div>
-        <div class="levels" id="level-picker" role="group" aria-label="المستوى من ١ إلى ١٥">
-          <button type="button" class="level-btn active" data-level="1">١</button>
-          <button type="button" class="level-btn" data-level="2">٢</button>
-          <button type="button" class="level-btn" data-level="3">٣</button>
-          <button type="button" class="level-btn" data-level="4">٤</button>
-          <button type="button" class="level-btn" data-level="5">٥</button>
-          <button type="button" class="level-btn" data-level="6">٦</button>
-          <button type="button" class="level-btn" data-level="7">٧</button>
-          <button type="button" class="level-btn" data-level="8">٨</button>
-          <button type="button" class="level-btn" data-level="9">٩</button>
-          <button type="button" class="level-btn inferno" data-level="10" aria-label="المستوى ١٠ تحدّي ناري">١٠<span class="flame" aria-hidden="true">🔥</span></button>
-          <button type="button" class="level-btn inferno" data-level="11" aria-label="المستوى ١١ تحدّي ناري">١١<span class="flame" aria-hidden="true">🔥</span></button>
-          <button type="button" class="level-btn inferno" data-level="12" aria-label="المستوى ١٢ تحدّي ناري">١٢<span class="flame" aria-hidden="true">🔥</span></button>
-          <button type="button" class="level-btn inferno" data-level="13" aria-label="المستوى ١٣ تحدّي ناري">١٣<span class="flame" aria-hidden="true">🔥</span></button>
-          <button type="button" class="level-btn inferno" data-level="14" aria-label="المستوى ١٤ تحدّي ناري">١٤<span class="flame" aria-hidden="true">🔥</span></button>
-          <button type="button" class="level-btn inferno" data-level="15" aria-label="المستوى ١٥ تحدّي ناري">١٥<span class="flame" aria-hidden="true">🔥</span></button>
+        <div class="levels" id="level-picker" role="group" data-i18n-aria="levelAria" aria-label="المستوى من ١ إلى ١٥">
+          <button type="button" class="level-btn active" data-level="1"><span class="lvl-num">١</span></button>
+          <button type="button" class="level-btn" data-level="2"><span class="lvl-num">٢</span></button>
+          <button type="button" class="level-btn" data-level="3"><span class="lvl-num">٣</span></button>
+          <button type="button" class="level-btn" data-level="4"><span class="lvl-num">٤</span></button>
+          <button type="button" class="level-btn" data-level="5"><span class="lvl-num">٥</span></button>
+          <button type="button" class="level-btn" data-level="6"><span class="lvl-num">٦</span></button>
+          <button type="button" class="level-btn" data-level="7"><span class="lvl-num">٧</span></button>
+          <button type="button" class="level-btn" data-level="8"><span class="lvl-num">٨</span></button>
+          <button type="button" class="level-btn" data-level="9"><span class="lvl-num">٩</span></button>
+          <button type="button" class="level-btn inferno" data-level="10" data-i18n-aria="inferno" aria-label="المستوى ١٠ تحدّي ناري"><span class="lvl-num">١٠</span><span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-level="11" data-i18n-aria="inferno" aria-label="المستوى ١١ تحدّي ناري"><span class="lvl-num">١١</span><span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-level="12" data-i18n-aria="inferno" aria-label="المستوى ١٢ تحدّي ناري"><span class="lvl-num">١٢</span><span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-level="13" data-i18n-aria="inferno" aria-label="المستوى ١٣ تحدّي ناري"><span class="lvl-num">١٣</span><span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-level="14" data-i18n-aria="inferno" aria-label="المستوى ١٤ تحدّي ناري"><span class="lvl-num">١٤</span><span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-level="15" data-i18n-aria="inferno" aria-label="المستوى ١٥ تحدّي ناري"><span class="lvl-num">١٥</span><span class="flame" aria-hidden="true">🔥</span></button>
         </div>
-        <p class="hint inferno-hint">المستويات ١٠ إلى ١٥: تحدّي ناري</p>
+        <p class="hint inferno-hint" data-i18n="infernoHint">المستويات ١٠ إلى ١٥: تحدّي ناري</p>
       </div>
 
       <div class="choice-block">
-        <h2>أسلوب اللعب</h2>
-        <div class="seg" role="group" aria-label="أسلوب اللعب">
-          <button type="button" class="seg-btn active" data-style="challenge">تحدّي</button>
-          <button type="button" class="seg-btn" data-style="coop">تعاون</button>
+        <h2 data-i18n="style">أسلوب اللعب</h2>
+        <div class="seg" role="group" data-i18n-aria="style" aria-label="أسلوب اللعب">
+          <button type="button" class="seg-btn active" data-style="challenge" data-i18n="challenge">تحدّي</button>
+          <button type="button" class="seg-btn" data-style="coop" data-i18n="coop">تعاون</button>
         </div>
         <p class="hint" id="style-hint">تحدّي: أول فريق يصل إلى ٥ نقاط يفوز، مع وحوش ومكافآت.</p>
       </div>
 
       <div class="choice-block">
-        <h2>شكل الصاروخ</h2>
-        <div class="skins" role="group" aria-label="شكل الصاروخ">
-          <button type="button" class="skin-btn active" data-skin="smile" aria-label="صاروخ ناري">
-            <span class="skin-preview rocket-fire" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 21c1.4 1.6 1 3 0 3s-1.4-1.4 0-3" fill="#fff4a8"/><path d="M8 9h8v8a4 4 0 0 1-8 0z" fill="#fff"/><path d="M9.2 9.2 12 4l2.8 5.2z" fill="#fff"/><circle cx="12" cy="13" r="1.5" fill="#1b2a78"/></svg>
+        <h2 data-i18n="rocketStyle">شكل الصاروخ</h2>
+        <div class="skins" role="group" data-i18n-aria="rocketStyle" aria-label="شكل الصاروخ">
+          <button type="button" class="skin-btn active" data-skin="smile" data-i18n-aria="rocketTilt" aria-label="صاروخ مايل">
+            <span class="skin-preview rocket-tilt" aria-hidden="true">
+              <svg viewBox="0 0 64 44">
+                <g transform="rotate(-24 32 24)">
+                  <path d="M18 24c-8 1-14 0-16 0 2-3 8-4 16-2z" fill="#ff6a00"/>
+                  <path d="M20 22c-6 0-10 0-12 0 1-2 6-2 12-1z" fill="#ffe14a"/>
+                  <path d="M16 18l-10-12 14 8z" fill="#ffe14a"/>
+                  <path d="M18 28l-6 8 10-4z" fill="#ff7a18"/>
+                  <path d="M16 16c8-6 22-4 28 2 2 8-4 14-16 14-10 0-16-6-12-16z" fill="#ff8a1a"/>
+                  <path d="M40 14l12 6-14 6z" fill="#ff2d55"/>
+                  <ellipse cx="30" cy="22" rx="5" ry="4" transform="rotate(-20 30 22)" fill="#7cf6ff"/>
+                </g>
+              </svg>
             </span>
-            <span class="skin-label">صاروخ ناري</span>
+            <span class="skin-label" data-i18n="rocketTilt">صاروخ مايل</span>
           </button>
-          <button type="button" class="skin-btn" data-skin="football" aria-label="صاروخ أزرق">
-            <span class="skin-preview rocket-blue" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 21c1.4 1.6 1 3 0 3s-1.4-1.4 0-3" fill="#b8f6ff"/><path d="M8 9h8v8a4 4 0 0 1-8 0z" fill="#fff"/><path d="M9.2 9.2 12 4l2.8 5.2z" fill="#fff"/><circle cx="12" cy="13" r="1.5" fill="#1b2a78"/></svg>
+          <button type="button" class="skin-btn" data-skin="football" data-i18n-aria="rocketTall" aria-label="صاروخ طويل ونحيف">
+            <span class="skin-preview rocket-tall" aria-hidden="true">
+              <svg viewBox="0 0 64 44">
+                <path d="M14 22c-8 1-12 0-14 0 2-2 7-2 14-1z" fill="#ff6a00"/>
+                <path d="M16 21c-6 0-9 0-11 0 1-1 5-1 11 0z" fill="#ffe14a"/>
+                <path d="M18 16l-8-8 10 6z" fill="#7af0ff"/>
+                <path d="M18 28l-8 8 10-6z" fill="#1a6dff"/>
+                <rect x="16" y="18" width="30" height="8" rx="4" fill="#3ad4ff"/>
+                <path d="M44 19l16 3-16 3z" fill="#b8f6ff"/>
+                <circle cx="30" cy="22" r="2.4" fill="#fff4a8"/>
+              </svg>
             </span>
-            <span class="skin-label">صاروخ أزرق</span>
+            <span class="skin-label" data-i18n="rocketTall">صاروخ طويل ونحيف</span>
           </button>
-          <button type="button" class="skin-btn" data-skin="star" aria-label="صاروخ ذهبي">
-            <span class="skin-preview rocket-gold" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 21c1.4 1.6 1 3 0 3s-1.4-1.4 0-3" fill="#fff"/><path d="M8 9h8v8a4 4 0 0 1-8 0z" fill="#fff"/><path d="M9.2 9.2 12 4l2.8 5.2z" fill="#fff"/><circle cx="12" cy="13" r="1.5" fill="#7a3cff"/></svg>
+          <button type="button" class="skin-btn" data-skin="star" data-i18n-aria="rocketWide" aria-label="صاروخ عريض وقصير">
+            <span class="skin-preview rocket-wide" aria-hidden="true">
+              <svg viewBox="0 0 64 44">
+                <path d="M20 22c-10 4-16 2-18 0 2-4 10-6 18-2z" fill="#ff3d00"/>
+                <path d="M22 22c-7 1-11 0-13 0 1-2 7-2 13-1z" fill="#ffe566"/>
+                <path d="M18 14c-6-6-2-10 2-8 2 4 2 8 0 8z" fill="#ffe14a"/>
+                <path d="M18 30c-6 6-2 10 2 8 2-4 2-8 0-8z" fill="#ff7a18"/>
+                <rect x="16" y="12" width="28" height="20" rx="10" fill="#ffc400"/>
+                <path d="M42 16c8 2 12 6 10 6s-6-2-10-6z" fill="#ff7a18"/>
+                <circle cx="30" cy="22" r="6" fill="#7cf6ff"/>
+              </svg>
             </span>
-            <span class="skin-label">صاروخ ذهبي</span>
+            <span class="skin-label" data-i18n="rocketWide">صاروخ عريض وقصير</span>
           </button>
         </div>
       </div>
 
       <div class="choice-block" id="difficulty-block">
-        <h2>صعوبة الكمبيوتر</h2>
-        <div class="seg" role="group" aria-label="صعوبة الكمبيوتر">
-          <button type="button" class="seg-btn" data-diff="easy">سهل</button>
-          <button type="button" class="seg-btn active" data-diff="medium">متوسط</button>
-          <button type="button" class="seg-btn" data-diff="hard">صعب</button>
+        <h2 data-i18n="cpu">صعوبة الكمبيوتر</h2>
+        <div class="seg" role="group" data-i18n-aria="cpu" aria-label="صعوبة الكمبيوتر">
+          <button type="button" class="seg-btn" data-diff="easy" data-i18n="easy">سهل</button>
+          <button type="button" class="seg-btn active" data-diff="medium" data-i18n="medium">متوسط</button>
+          <button type="button" class="seg-btn" data-diff="hard" data-i18n="hard">صعب</button>
         </div>
       </div>
 
-      <div class="modes" aria-label="طرق اللعب">
+      <div class="modes" data-i18n-aria="modes" aria-label="طرق اللعب">
         <button type="button" class="mode-card" data-mode="1v1">
-          <span class="mode-kicker">أونلاين · رمز ٤ أرقام</span>
-          <strong>واحد ضد واحد</strong>
-          <span>١ ضد ١ مع صديق</span>
+          <span class="mode-kicker" data-i18n="kicker1">أونلاين · رمز ٤ أرقام</span>
+          <strong data-i18n="mode1">واحد ضد واحد</strong>
+          <span data-i18n="sub1">١ ضد ١ مع صديق</span>
         </button>
         <button type="button" class="mode-card" data-mode="2v2">
-          <span class="mode-kicker">أونلاين · ٤ لاعبين</span>
-          <strong>اثنان ضد اثنان</strong>
-          <span>فريقان، كل لاعب بمضربه</span>
+          <span class="mode-kicker" data-i18n="kicker2">أونلاين · ٤ لاعبين</span>
+          <strong data-i18n="mode2">اثنان ضد اثنان</strong>
+          <span data-i18n="sub2">فريقان، كل لاعب بمضربه</span>
         </button>
         <button type="button" class="mode-card" data-mode="1cpu">
-          <span class="mode-kicker">لعب فردي</span>
-          <strong>واحد ضد الكمبيوتر</strong>
-          <span>١ ضد الكمبيوتر</span>
+          <span class="mode-kicker" data-i18n="kickerCpu">لعب فردي</span>
+          <strong data-i18n="modeCpu">واحد ضد الكمبيوتر</strong>
+          <span data-i18n="subCpu">١ ضد الكمبيوتر</span>
         </button>
         <button type="button" class="mode-card" data-mode="2cpu">
-          <span class="mode-kicker">أونلاين · لاعبان</span>
-          <strong>اثنان ضد الكمبيوتر</strong>
-          <span>٢ ضد الكمبيوتر</span>
+          <span class="mode-kicker" data-i18n="kicker2cpu">أونلاين · لاعبان</span>
+          <strong data-i18n="mode2cpu">اثنان ضد الكمبيوتر</strong>
+          <span data-i18n="sub2cpu">٢ ضد الكمبيوتر</span>
         </button>
       </div>
     </section>
 
-    <section id="screen-online" class="screen" aria-label="الدخول إلى غرفة">
-      <button type="button" class="back-link" data-back="home">⟵ القائمة</button>
+    <section id="screen-online" class="screen" data-i18n-aria="onlineAria" aria-label="الدخول إلى غرفة">
+      <button type="button" class="back-link" data-back="home" data-i18n="back">⟵ القائمة</button>
       <h1 id="online-title">واحد ضد واحد</h1>
       <p class="hero-sub" id="online-sub">أنشئ غرفة وأرسل الرمز لأصدقائك</p>
       <div class="online-actions">
-        <button type="button" class="big-btn primary" id="btn-create">إنشاء غرفة</button>
+        <button type="button" class="big-btn primary" id="btn-create" data-i18n="create">إنشاء غرفة</button>
         <div class="join-box">
-          <label for="room-code">رمز الغرفة</label>
-          <input id="room-code" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="١٢٣٤" autocomplete="off" />
-          <button type="button" class="big-btn" id="btn-join">انضمام</button>
+          <label for="room-code" data-i18n="roomCode">رمز الغرفة</label>
+          <input id="room-code" inputmode="numeric" pattern="[0-9]*" maxlength="4" data-i18n-placeholder="placeholder" placeholder="١٢٣٤" autocomplete="off" />
+          <button type="button" class="big-btn" id="btn-join" data-i18n="join">انضمام</button>
         </div>
       </div>
       <p class="error" id="online-error" hidden></p>
     </section>
 
-    <section id="screen-lobby" class="screen" aria-label="غرفة الانتظار">
-      <button type="button" class="back-link" data-back="home">⟵ القائمة</button>
-      <h1>غرفة اللعب</h1>
+    <section id="screen-lobby" class="screen" data-i18n-aria="lobbyAria" aria-label="غرفة الانتظار">
+      <button type="button" class="back-link" data-back="home" data-i18n="back">⟵ القائمة</button>
+      <h1 data-i18n="lobbyTitle">غرفة اللعب</h1>
       <div class="code-display">
-        <span>رمز الغرفة</span>
+        <span data-i18n="roomCode">رمز الغرفة</span>
         <strong id="lobby-code">----</strong>
-        <small>أعطِ هذا الرمز لأصدقائك</small>
+        <small data-i18n="shareCode">أعطِ هذا الرمز لأصدقائك</small>
       </div>
       <div class="lobby-meta" id="lobby-meta"></div>
       <ul class="player-list" id="player-list"></ul>
       <div class="choice-block host-only" id="lobby-host-controls">
-        <h2>اختيارات المضيف</h2>
-        <div class="seg" role="group" aria-label="أسلوب اللعب">
-          <button type="button" class="seg-btn" data-lobby-style="challenge">تحدّي</button>
-          <button type="button" class="seg-btn" data-lobby-style="coop">تعاون</button>
+        <h2 data-i18n="hostPicks">اختيارات المضيف</h2>
+        <div class="seg" role="group" data-i18n-aria="style" aria-label="أسلوب اللعب">
+          <button type="button" class="seg-btn" data-lobby-style="challenge" data-i18n="challenge">تحدّي</button>
+          <button type="button" class="seg-btn" data-lobby-style="coop" data-i18n="coop">تعاون</button>
         </div>
         <div class="seg difficulty-lobby" id="lobby-diff" hidden>
-          <button type="button" class="seg-btn" data-lobby-diff="easy">سهل</button>
-          <button type="button" class="seg-btn" data-lobby-diff="medium">متوسط</button>
-          <button type="button" class="seg-btn" data-lobby-diff="hard">صعب</button>
+          <button type="button" class="seg-btn" data-lobby-diff="easy" data-i18n="easy">سهل</button>
+          <button type="button" class="seg-btn" data-lobby-diff="medium" data-i18n="medium">متوسط</button>
+          <button type="button" class="seg-btn" data-lobby-diff="hard" data-i18n="hard">صعب</button>
         </div>
-        <h2>المستوى</h2>
-        <div class="levels" id="lobby-levels" role="group" aria-label="مستوى الغرفة">
-          <button type="button" class="level-btn" data-lobby-level="1">١</button>
-          <button type="button" class="level-btn" data-lobby-level="2">٢</button>
-          <button type="button" class="level-btn" data-lobby-level="3">٣</button>
-          <button type="button" class="level-btn" data-lobby-level="4">٤</button>
-          <button type="button" class="level-btn" data-lobby-level="5">٥</button>
-          <button type="button" class="level-btn" data-lobby-level="6">٦</button>
-          <button type="button" class="level-btn" data-lobby-level="7">٧</button>
-          <button type="button" class="level-btn" data-lobby-level="8">٨</button>
-          <button type="button" class="level-btn" data-lobby-level="9">٩</button>
-          <button type="button" class="level-btn inferno" data-lobby-level="10">١٠<span class="flame" aria-hidden="true">🔥</span></button>
-          <button type="button" class="level-btn inferno" data-lobby-level="11">١١<span class="flame" aria-hidden="true">🔥</span></button>
-          <button type="button" class="level-btn inferno" data-lobby-level="12">١٢<span class="flame" aria-hidden="true">🔥</span></button>
-          <button type="button" class="level-btn inferno" data-lobby-level="13">١٣<span class="flame" aria-hidden="true">🔥</span></button>
-          <button type="button" class="level-btn inferno" data-lobby-level="14">١٤<span class="flame" aria-hidden="true">🔥</span></button>
-          <button type="button" class="level-btn inferno" data-lobby-level="15">١٥<span class="flame" aria-hidden="true">🔥</span></button>
+        <h2 data-i18n="level">المستوى</h2>
+        <div class="levels" id="lobby-levels" role="group" data-i18n-aria="lobbyLevelAria" aria-label="مستوى الغرفة">
+          <button type="button" class="level-btn" data-lobby-level="1"><span class="lvl-num">١</span></button>
+          <button type="button" class="level-btn" data-lobby-level="2"><span class="lvl-num">٢</span></button>
+          <button type="button" class="level-btn" data-lobby-level="3"><span class="lvl-num">٣</span></button>
+          <button type="button" class="level-btn" data-lobby-level="4"><span class="lvl-num">٤</span></button>
+          <button type="button" class="level-btn" data-lobby-level="5"><span class="lvl-num">٥</span></button>
+          <button type="button" class="level-btn" data-lobby-level="6"><span class="lvl-num">٦</span></button>
+          <button type="button" class="level-btn" data-lobby-level="7"><span class="lvl-num">٧</span></button>
+          <button type="button" class="level-btn" data-lobby-level="8"><span class="lvl-num">٨</span></button>
+          <button type="button" class="level-btn" data-lobby-level="9"><span class="lvl-num">٩</span></button>
+          <button type="button" class="level-btn inferno" data-lobby-level="10" data-i18n-aria="inferno" aria-label="المستوى ١٠ تحدّي ناري"><span class="lvl-num">١٠</span><span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-lobby-level="11" data-i18n-aria="inferno" aria-label="المستوى ١١ تحدّي ناري"><span class="lvl-num">١١</span><span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-lobby-level="12" data-i18n-aria="inferno" aria-label="المستوى ١٢ تحدّي ناري"><span class="lvl-num">١٢</span><span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-lobby-level="13" data-i18n-aria="inferno" aria-label="المستوى ١٣ تحدّي ناري"><span class="lvl-num">١٣</span><span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-lobby-level="14" data-i18n-aria="inferno" aria-label="المستوى ١٤ تحدّي ناري"><span class="lvl-num">١٤</span><span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-lobby-level="15" data-i18n-aria="inferno" aria-label="المستوى ١٥ تحدّي ناري"><span class="lvl-num">١٥</span><span class="flame" aria-hidden="true">🔥</span></button>
         </div>
-        <button type="button" class="auto-toggle active" id="lobby-auto" aria-pressed="true">تقدّم تلقائي في التعاون</button>
+        <button type="button" class="auto-toggle active" id="lobby-auto" data-i18n="autoLobby" aria-pressed="true">تقدّم تلقائي في التعاون</button>
       </div>
       <p class="hint" id="lobby-wait">بانتظار الأصدقاء…</p>
-      <button type="button" class="big-btn primary" id="btn-start" disabled>ابدأ اللعب</button>
+      <button type="button" class="big-btn primary" id="btn-start" data-i18n="start" disabled>ابدأ اللعب</button>
     </section>
 
-    <section id="screen-game" class="screen game-screen" aria-label="ساحة اللعب">
+    <section id="screen-game" class="screen game-screen" data-i18n-aria="gameAria" aria-label="ساحة اللعب">
       <div class="hud" id="hud">
-        <button type="button" class="hud-btn" id="btn-menu" aria-label="القائمة">القائمة</button>
-        <div class="hud-key" title="الوقت">
+        <button type="button" class="hud-btn" id="btn-menu" data-i18n="menu" data-i18n-aria="menu" aria-label="القائمة">القائمة</button>
+        <div class="hud-key" data-i18n-title="time" title="الوقت">
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
             <circle cx="8" cy="12" r="4.2" fill="#f0c14a" stroke="#c4921a" stroke-width="1.4"/>
             <rect x="11" y="10.6" width="10" height="2.8" rx="1.2" fill="#f0c14a" stroke="#c4921a" stroke-width="1.2"/>
@@ -210,28 +240,32 @@
         </div>
         <div class="hud-score" id="hud-score">0 - 0</div>
         <div class="hud-stage" id="hud-stage">المستوى ١</div>
-        <button type="button" class="hud-btn icon" id="btn-mute" aria-label="كتم الصوت">🔊</button>
-        <button type="button" class="hud-btn" id="btn-restart" aria-label="إعادة">إعادة</button>
+        <div class="hud-pair">
+          <button type="button" class="hud-btn icon mute-btn" id="btn-mute" data-i18n-aria="mute" aria-label="كتم الصوت">🔊</button>
+          <button type="button" class="hud-btn lang-btn" id="btn-lang" data-i18n="langBtn" data-i18n-aria="langAria" aria-label="التبديل إلى الإنجليزية">🌐 EN</button>
+        </div>
+        <button type="button" class="hud-btn" id="btn-restart" data-i18n="restart" data-i18n-aria="restart" aria-label="إعادة">إعادة</button>
       </div>
       <div class="stage-wrap">
         <canvas id="game-canvas"></canvas>
         <div class="banner" id="game-banner" hidden></div>
         <div class="overlay" id="game-overlay" hidden>
           <div class="overlay-card">
-            <h2 id="overlay-title">انتهت الجولة</h2>
+            <h2 id="overlay-title" data-i18n="gameOver">انتهت الجولة</h2>
             <p id="overlay-text"></p>
-            <button type="button" class="big-btn primary" id="btn-rematch">العب مرة ثانية</button>
-            <button type="button" class="big-btn" id="btn-home">القائمة الرئيسية</button>
+            <button type="button" class="big-btn primary" id="btn-rematch" data-i18n="rematch">العب مرة ثانية</button>
+            <button type="button" class="big-btn" id="btn-home" data-i18n="home">القائمة الرئيسية</button>
           </div>
         </div>
       </div>
-      <p class="touch-hint">حرّك إصبعك يميناً ويساراً لتحريك المضرب</p>
+      <p class="touch-hint" data-i18n="touch">حرّك إصبعك يميناً ويساراً لتحريك المضرب</p>
     </section>
   </div>
 
-  <footer class="credit">صُنعت بواسطة عبدالعزيز نايف الزامل</footer>
+  <footer class="credit" data-i18n="credit">صُنعت بواسطة عبدالعزيز نايف الزامل</footer>
 
   <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/i18n.js"></script>
   <script src="/js/audio.js"></script>
   <script src="/js/render.js"></script>
   <script src="/js/app.js"></script>

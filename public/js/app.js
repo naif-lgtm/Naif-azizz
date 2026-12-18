@@ -32,12 +32,44 @@
     mute: document.getElementById('btn-mute'),
   };
 
-  const MODE_LABEL = {
-    '1v1': 'واحد ضد واحد',
-    '2v2': 'اثنان ضد اثنان',
-    '1cpu': 'واحد ضد الكمبيوتر',
-    '2cpu': 'اثنان ضد الكمبيوتر',
-  };
+  function modeName(mode) {
+    const key = { '1v1': 'mode1', '2v2': 'mode2', '1cpu': 'modeCpu', '2cpu': 'mode2cpu' }[mode] || 'mode1';
+    return GameI18n.t(key);
+  }
+
+  function syncMute() {
+    const muted = GameAudio.isMuted ? GameAudio.isMuted() : false;
+    document.querySelectorAll('.mute-btn').forEach((btn) => {
+      btn.textContent = muted ? '🔇' : '🔊';
+      btn.setAttribute('aria-label', GameI18n.t(muted ? 'soundOn' : 'mute'));
+    });
+  }
+
+  function refreshLiveCopy() {
+    updateStyleHint();
+    if (ui.screens.online.classList.contains('active')) {
+      ui.onlineTitle.textContent = modeName(state.mode);
+      ui.onlineSub.textContent = state.mode === '2v2' ? GameI18n.t('onlineSub2') : GameI18n.t('onlineSub1');
+    }
+    if (state.room) renderLobby(state.room);
+    if (state.curr) {
+      updateHud(state.curr, state.room);
+      if (state.curr.status === 'ended') {
+        const copy = resultCopy(state.curr, state.room);
+        ui.overlayTitle.textContent = copy.title;
+        ui.overlayText.textContent = copy.text;
+      }
+    }
+    if (state.bannerRaw && !ui.banner.hidden) showBanner(state.bannerRaw);
+    syncMute();
+  }
+
+  function applyLanguage(next) {
+    const lang = next ? GameI18n.set(next) : GameI18n.lang();
+    if (!next) GameI18n.apply();
+    renderer.setLanguage(lang);
+    refreshLiveCopy();
+  }
 
   const state = {
     style: 'challenge',
@@ -58,6 +90,7 @@
     keys: { left: false, right: false },
     lastFx: 0,
     bannerTimer: 0,
+    bannerRaw: '',
   };
 
   function show(name) {
@@ -91,8 +124,10 @@
   }
 
   function showBanner(msg) {
-    ui.banner.hidden = !msg;
-    ui.banner.textContent = msg || '';
+    state.bannerRaw = msg || '';
+    const text = GameI18n.trMessage(state.bannerRaw);
+    ui.banner.hidden = !text;
+    ui.banner.textContent = text;
     clearTimeout(state.bannerTimer);
     if (msg) {
       state.bannerTimer = setTimeout(() => {
@@ -103,8 +138,8 @@
 
   function updateStyleHint() {
     ui.styleHint.textContent = state.style === 'coop'
-      ? 'تعاون: احموا القلوب واهزموا الموجات ثم الزعيم!'
-      : 'تحدّي: أول فريق يصل إلى ٥ نقاط يفوز، مع وحوش ومكافآت.';
+      ? GameI18n.t('styleCoop')
+      : GameI18n.t('styleChallenge');
   }
 
   document.querySelectorAll('[data-style]').forEach((btn) => {
@@ -156,10 +191,8 @@
         startSolo();
         return;
       }
-      ui.onlineTitle.textContent = MODE_LABEL[mode];
-      ui.onlineSub.textContent = mode === '2v2'
-        ? 'تحتاجون ٤ لاعبين. أنشئوا غرفة وشاركوا الرمز.'
-        : 'أنشئ غرفة وأرسل الرمز لأصدقائك';
+      ui.onlineTitle.textContent = modeName(mode);
+      ui.onlineSub.textContent = mode === '2v2' ? GameI18n.t('onlineSub2') : GameI18n.t('onlineSub1');
       setError('');
       show('online');
     });
@@ -180,7 +213,7 @@
       autoLevel: state.autoLevel,
     }, (res) => {
       if (!res || !res.ok) {
-        setError((res && res.error) || 'تعذّر إنشاء الغرفة.');
+        setError(GameI18n.trMessage((res && res.error) || 'تعذّر إنشاء الغرفة.'));
         return;
       }
       enterRoom(res);
@@ -197,12 +230,12 @@
     unlockAudio();
     const code = String(ui.roomCode.value || '').replace(/\D/g, '').slice(0, 4);
     if (code.length !== 4) {
-      setError('اكتب رمز الغرفة المكوّن من ٤ أرقام.');
+      setError(GameI18n.t('errCode'));
       return;
     }
     socket.emit('joinRoom', { code }, (res) => {
       if (!res || !res.ok) {
-        setError((res && res.error) || 'تعذّر الانضمام.');
+        setError(GameI18n.trMessage((res && res.error) || 'تعذّر الانضمام.'));
         return;
       }
       enterRoom(res);
@@ -238,13 +271,15 @@
     if (!room) return;
     state.room = room;
     ui.lobbyCode.textContent = room.code;
-    const styleName = room.style === 'coop' ? 'تعاون' : 'تحدّي';
-    ui.lobbyMeta.textContent = `${MODE_LABEL[room.mode]} · ${styleName} · المستوى ${arabicNum(room.level || 1)}`;
+    const styleName = room.style === 'coop' ? GameI18n.t('coop') : GameI18n.t('challenge');
+    ui.lobbyMeta.textContent = `${modeName(room.mode)} · ${styleName} · ${GameI18n.levelLabel(room.level || 1)}`;
     ui.playerList.innerHTML = room.players.map((p) => {
       const team = room.style === 'coop' || p.slot < (room.mode === '2v2' || room.mode === '2cpu' ? 2 : 1)
-        ? 'الفريق الأزرق'
-        : 'الفريق البرتقالي';
-      return `<li><span>${p.name}${p.host ? ' · المضيف' : ''}</span><span>${team}</span></li>`;
+        ? GameI18n.t('blueTeam')
+        : GameI18n.t('orangeTeam');
+      const name = GameI18n.playerName(p.name);
+      const host = p.host ? ` · ${GameI18n.t('hostTag')}` : '';
+      return `<li><span>${name}${host}</span><span>${team}</span></li>`;
     }).join('');
     const isHost = room.hostId === state.playerId;
     ui.lobbyHost.hidden = !isHost;
@@ -268,8 +303,8 @@
     ui.btnStart.disabled = !isHost || !ready;
     ui.btnStart.hidden = !isHost;
     ui.lobbyWait.textContent = ready
-      ? (isHost ? 'الجميع جاهز! اضغط ابدأ اللعب.' : 'بانتظار المضيف ليبدأ اللعب.')
-      : `بانتظار الأصدقاء… ${room.players.length} / ${room.needed}`;
+      ? (isHost ? GameI18n.t('readyHost') : GameI18n.t('readyGuest'))
+      : GameI18n.waitText(room.players.length, room.needed);
     if (room.status === 'playing' || room.status === 'ended') show('game');
   }
 
@@ -293,15 +328,10 @@
     socket.emit('configure', { autoLevel: next });
   });
 
-  function arabicNum(n) {
-    const digits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-    return String(n).replace(/\d/g, (d) => digits[d]);
-  }
-
   ui.btnStart.addEventListener('click', () => {
     unlockAudio();
     socket.emit('startGame', {}, (res) => {
-      if (res && !res.ok) showBanner(res.error);
+      if (res && !res.ok) showBanner(res.error || 'المضيف فقط يبدأ اللعب.');
     });
   });
 
@@ -327,12 +357,21 @@
   document.getElementById('btn-rematch').addEventListener('click', () => {
     unlockAudio();
     socket.emit('rematch');
-    ui.overlayText.textContent = 'بانتظار موافقة الأصدقاء…';
+    showBanner('بانتظار موافقة الأصدقاء…');
+    ui.overlayText.textContent = GameI18n.t('waitRematch');
   });
-  ui.mute.addEventListener('click', () => {
-    unlockAudio();
-    const muted = GameAudio.toggle();
-    ui.mute.textContent = muted ? '🔇' : '🔊';
+  document.querySelectorAll('.mute-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      unlockAudio();
+      GameAudio.toggle();
+      syncMute();
+    });
+  });
+  document.querySelectorAll('.lang-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      unlockAudio();
+      applyLanguage(GameI18n.lang() === 'en' ? 'ar' : 'en');
+    });
   });
 
   function myPaddle(game) {
@@ -400,24 +439,24 @@
     } else {
       ui.hudScore.textContent = `${game.score.bottom} - ${game.score.top}`;
     }
-    ui.hudStage.textContent = game.stageLabel || `المستوى ${arabicNum(game.level || 1)}`;
+    ui.hudStage.textContent = GameI18n.levelLabel(game.level || 1);
     if (room && room.paused) showBanner(room.pauseReason === 'disconnect' ? 'ننتظر عودة الصديق…' : 'اللعب متوقف مؤقتاً');
   }
 
   function resultCopy(game, room) {
     if (game.style === 'coop') {
       if (game.winner === 'bottom') {
-        return { title: 'أحسنتم يا أبطال!', text: 'هزمتم الزعيم واحتفلتم بالنصر 🎉' };
+        return { title: GameI18n.t('winCoopTitle'), text: GameI18n.t('winCoopText') };
       }
-      return { title: 'حاولوا مرة أخرى', text: 'انتهت القلوب. الزعيم ينتظركم من جديد!' };
+      return { title: GameI18n.t('loseCoopTitle'), text: GameI18n.t('loseCoopText') };
     }
     const mine = myPaddle(game);
     const myTeam = mine ? mine.team : 'bottom';
-    if (game.winner === myTeam) return { title: 'فزتم!', text: 'أول فريق وصل إلى ٥ نقاط. يا سلام!' };
+    if (game.winner === myTeam) return { title: GameI18n.t('winTitle'), text: GameI18n.t('winText') };
     if (game.winner === 'bottom' || game.winner === 'top') {
-      return { title: 'انتهت الجولة', text: 'الفريق الآخر جمع النقاط. العبوا مرة ثانية!' };
+      return { title: GameI18n.t('loseTitle'), text: GameI18n.t('loseText') };
     }
-    return { title: 'انتهت الجولة', text: room && room.winReason === 'time' ? 'انتهى الوقت.' : '' };
+    return { title: GameI18n.t('gameOver'), text: room && room.winReason === 'time' ? GameI18n.t('timeUp') : '' };
   }
 
   function playNewFx(game) {
@@ -535,12 +574,13 @@
   });
 
   renderer.resize();
-  updateStyleHint();
+  applyLanguage();
   requestAnimationFrame(frame);
 
   window.__abdulaziz = {
     getState: () => state.curr,
     getRoom: () => state.room,
+    getLang: () => GameI18n.lang(),
     show,
   };
 })();

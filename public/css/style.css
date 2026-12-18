@@ -77,6 +77,37 @@ body {
   flex-direction: column;
 }
 
+.corner-tools, .hud-pair {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.corner-tools {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 10px;
+  z-index: 3;
+}
+
+.tool-btn, .lang-btn {
+  min-height: 40px;
+  border-radius: 14px;
+  border: 3px solid #12c6ff;
+  background: linear-gradient(180deg, #fff, #e7fbff);
+  box-shadow: 0 4px 0 #0a96c4;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lang-btn {
+  min-width: 78px;
+  padding: 0 8px;
+  font-size: 15px;
+}
+
 .hero {
   text-align: center;
   margin-bottom: 2px;
@@ -326,8 +357,9 @@ h2 {
   gap: 8px;
   padding: 8px 4px 8px;
   font-weight: 800;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.15;
+  text-align: center;
 }
 
 .skin-btn.active {
@@ -336,15 +368,14 @@ h2 {
 }
 
 .skin-preview {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
+  width: 52px;
+  height: 36px;
+  border-radius: 12px;
   display: grid;
   place-items: center;
-  font-size: 16px;
-  line-height: 1;
-  flex: 0 0 26px;
-  overflow: hidden;
+  flex: 0 0 36px;
+  overflow: visible;
+  background: transparent;
 }
 
 .skin-preview.skin-star {
@@ -370,8 +401,9 @@ h2 {
 
 .skin-preview svg {
   display: block;
-  width: 18px;
-  height: 18px;
+  width: 52px;
+  height: 36px;
+  overflow: visible;
 }
 
 .modes {
@@ -390,7 +422,7 @@ h2 {
   border: 3px solid #12c6ff;
   box-shadow: 0 6px 0 #0a96c4;
   padding: 8px 10px;
-  text-align: right;
+  text-align: start;
   display: flex;
   flex-direction: column;
   justify-content: center;

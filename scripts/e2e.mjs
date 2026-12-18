@@ -2,6 +2,8 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
 import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import { chromium } from 'playwright';
 import { io } from 'socket.io-client';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,6 +18,15 @@ const TITLE = 'لعبة ٢';
 
 function assert(cond, message) {
   if (!cond) throw new Error(message);
+}
+
+function chromeLaunch() {
+  const executablePath = process.env.CHROME_PATH
+    || (fs.existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined);
+  return {
+    ...(executablePath ? { executablePath } : {}),
+    args: ['--no-sandbox', '--disable-dev-shm-usage'],
+  };
 }
 
 function sleep(ms) {
@@ -202,6 +213,105 @@ async function assertTargetsMoveTogether(clients) {
   assert(String(shared.stageLabel).startsWith('المستوى'), `level badge missing: ${shared.stageLabel}`);
 }
 
+async function assertLanguageUi(url) {
+  const errors = [];
+  const browser = await chromium.launch(chromeLaunch());
+  try {
+    await assertLanguageUiPage(browser, url, errors);
+  } finally {
+    await browser.close();
+  }
+}
+
+async function assertLanguageUiPage(browser, url, errors) {
+  const page = await browser.newPage({
+    viewport: { width: 820, height: 1180 },
+    locale: 'ar-SA',
+  });
+  page.on('pageerror', (err) => errors.push(String(err)));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text());
+  });
+  await page.addInitScript(() => localStorage.setItem('aziz-lang', 'ar'));
+  await page.goto(url, { waitUntil: 'networkidle' });
+
+  const arabic = await page.evaluate(() => ({
+    lang: document.documentElement.lang,
+    dir: document.documentElement.dir,
+    title: document.querySelector('h1').textContent.trim(),
+    credit: document.querySelector('.credit').textContent.trim(),
+    toggle: document.querySelector('#btn-lang-home').textContent.trim(),
+    rocket: document.querySelector('[data-skin="smile"] .skin-label').textContent.trim(),
+    level: document.querySelector('[data-level="15"] .lvl-num').textContent.trim(),
+  }));
+  assert(arabic.lang === 'ar' && arabic.dir === 'rtl', `home should start Arabic RTL: ${JSON.stringify(arabic)}`);
+  assert(arabic.title === 'لعبة ٢', `Arabic title missing: ${arabic.title}`);
+  assert(arabic.credit === 'صُنعت بواسطة عبدالعزيز نايف الزامل', `Arabic credit missing: ${arabic.credit}`);
+  assert(arabic.toggle.includes('EN'), `Arabic toggle should offer EN: ${arabic.toggle}`);
+  assert(arabic.rocket === 'صاروخ مايل', `tilted rocket name missing: ${arabic.rocket}`);
+  assert(arabic.level === '١٥', `Arabic level 15 missing: ${arabic.level}`);
+
+  await page.locator('#btn-lang-home').click();
+  const english = await page.evaluate(() => ({
+    lang: document.documentElement.lang,
+    dir: document.documentElement.dir,
+    title: document.title,
+    heading: document.querySelector('h1').textContent.trim(),
+    credit: document.querySelector('.credit').textContent.trim(),
+    toggle: document.querySelector('#btn-lang-home').textContent.trim(),
+    rocket: document.querySelector('[data-skin="football"] .skin-label').textContent.trim(),
+    wide: document.querySelector('[data-skin="star"] .skin-label').textContent.trim(),
+    level: document.querySelector('[data-level="15"] .lvl-num').textContent.trim(),
+  }));
+  assert(english.lang === 'en' && english.dir === 'ltr', `English LTR missing: ${JSON.stringify(english)}`);
+  assert(english.title === 'Game 2' && english.heading === 'Game 2', `English title missing: ${english.title}`);
+  assert(english.credit === 'Created by Abdulaziz Naif Alzamil', `English credit missing: ${english.credit}`);
+  assert(english.toggle.includes('عربي'), `English toggle should offer عربي: ${english.toggle}`);
+  assert(english.rocket === 'Tall & Slim' && english.wide === 'Wide & Short', `rocket names missing: ${JSON.stringify(english)}`);
+  assert(english.level === '15', `English level digits missing: ${english.level}`);
+
+  await page.getByRole('button', { name: /1 vs 1/ }).click();
+  await page.waitForSelector('#screen-online.active');
+  const roomText = await page.locator('#screen-online').innerText();
+  assert(roomText.includes('Create Room') && roomText.includes('Room code'), `room modal not English: ${roomText}`);
+  assert((await page.evaluate(() => document.documentElement.dir)) === 'ltr', 'room modal lost LTR');
+
+  await page.locator('#screen-online [data-back]').click();
+  await page.waitForSelector('#screen-home.active');
+  await page.locator('#btn-lang-home').click();
+  await page.getByRole('button', { name: /واحد ضد الكمبيوتر/ }).click();
+  await page.waitForSelector('#screen-game.active');
+  await page.waitForFunction(() => window.__abdulaziz.getState()?.status === 'playing');
+  const hudAr = await page.locator('#btn-menu').innerText();
+  assert(hudAr.trim() === 'القائمة', `game HUD stayed translated: ${hudAr}`);
+  const beside = await page.evaluate(() => {
+    const mute = document.getElementById('btn-mute').getBoundingClientRect();
+    const lang = document.getElementById('btn-lang').getBoundingClientRect();
+    const gap = Math.min(Math.abs(mute.right - lang.left), Math.abs(lang.right - mute.left));
+    return { gap, sameRow: Math.abs(mute.top - lang.top) < 14, dir: document.documentElement.dir };
+  });
+  assert(beside.dir === 'rtl' && beside.sameRow && beside.gap < 24, `language button is not beside sound: ${JSON.stringify(beside)}`);
+
+  await page.locator('#btn-lang').click();
+  await page.waitForFunction(() => document.documentElement.dir === 'ltr');
+  const hudEn = await page.evaluate(() => ({
+    menu: document.getElementById('btn-menu').textContent.trim(),
+    restart: document.getElementById('btn-restart').textContent.trim(),
+    stage: document.getElementById('hud-stage').textContent.trim(),
+    credit: document.querySelector('.credit').textContent.trim(),
+    hint: document.querySelector('.touch-hint').textContent.trim(),
+    lang: window.__abdulaziz.getLang(),
+  }));
+  assert(hudEn.menu === 'Menu' && hudEn.restart === 'Restart', `English HUD missing: ${JSON.stringify(hudEn)}`);
+  assert(hudEn.stage.startsWith('Level'), `English level badge missing: ${hudEn.stage}`);
+  assert(hudEn.credit === 'Created by Abdulaziz Naif Alzamil', 'English credit missing in game');
+  assert(hudEn.hint.includes('Slide your finger'), `English hint missing: ${hudEn.hint}`);
+  assert(hudEn.lang === 'en', 'renderer language did not stick');
+
+  const noisy = errors.filter((line) => !/favicon|Download the React DevTools/i.test(line));
+  assert(noisy.length === 0, `console/page errors: ${noisy.join(' | ')}`);
+}
+
 async function shutdown(child) {
   if (!child || child.exitCode != null) return;
   child.kill('SIGTERM');
@@ -260,7 +370,7 @@ async function main() {
     assert(html.includes(CREDIT), 'exact credit line missing from HTML');
     assert(!html.includes('عبد العزيز'), 'credit must not contain a space inside عبدالعزيز');
     assert(html.includes(`<title>${TITLE}</title>`), 'exact title missing');
-    assert(html.includes(`<h1>${TITLE}</h1>`), 'home heading missing');
+    assert(html.includes(`>${TITLE}</h1>`), 'home heading missing');
     for (let n = 1; n <= 15; n += 1) {
       assert(html.includes(`data-level="${n}"`), `level ${n} selector missing`);
       assert(html.includes(`data-lobby-level="${n}"`), `lobby level ${n} missing`);
@@ -352,6 +462,7 @@ async function main() {
       4000,
     );
     assert(cpuSync, '2cpu paddle sync failed');
+    await assertLanguageUi(url);
 
     console.log('e2e ok');
     console.log(`credit: ${CREDIT}`);

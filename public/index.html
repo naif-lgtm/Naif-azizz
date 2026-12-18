@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#f6dce8" />
+  <title>لعبة ٢</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23cbb6ea'/%3E%3Ccircle cx='23' cy='28' r='3.2' fill='%233b2a4a'/%3E%3Ccircle cx='41' cy='28' r='3.2' fill='%233b2a4a'/%3E%3Cpath d='M24 40c4 5 12 5 16 0' fill='none' stroke='%233b2a4a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="bg-pattern" aria-hidden="true"></div>
+  <div class="floaters" aria-hidden="true">
+    <span class="cloud c1"></span>
+    <span class="cloud c2"></span>
+    <span class="star s1">✦</span>
+    <span class="star s2">★</span>
+    <span class="star s3">✦</span>
+    <span class="confetti k1"></span>
+    <span class="confetti k2"></span>
+    <span class="confetti k3"></span>
+  </div>
+
+  <div id="app">
+    <section id="screen-home" class="screen active" aria-label="الشاشة الرئيسية">
+      <header class="hero">
+        <div class="hero-ball" aria-hidden="true">
+          <svg viewBox="0 0 80 80" width="72" height="72">
+            <circle cx="40" cy="40" r="34" fill="#cbb6ea"/>
+            <circle cx="40" cy="40" r="34" fill="url(#shine)" opacity=".35"/>
+            <circle cx="29" cy="34" r="4" fill="#3b2a4a"/>
+            <circle cx="51" cy="34" r="4" fill="#3b2a4a"/>
+            <path d="M30 50c6 8 14 8 20 0" fill="none" stroke="#3b2a4a" stroke-width="3" stroke-linecap="round"/>
+            <defs>
+              <radialGradient id="shine" cx="30%" cy="28%" r="70%">
+                <stop offset="0" stop-color="#fff"/>
+                <stop offset="1" stop-color="#cbb6ea" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1>لعبة ٢</h1>
+        <p class="hero-sub">العب مع أصحابك على الآيباد — حرّك المضرب بإصبعك!</p>
+      </header>
+
+      <div class="choice-block level-card">
+        <div class="block-head">
+          <h2>المستوى</h2>
+          <button type="button" class="auto-toggle active" id="btn-auto-level" aria-pressed="true">تقدّم تلقائي</button>
+        </div>
+        <div class="levels" id="level-picker" role="group" aria-label="المستوى من ١ إلى ١٥">
+          <button type="button" class="level-btn active" data-level="1">١</button>
+          <button type="button" class="level-btn" data-level="2">٢</button>
+          <button type="button" class="level-btn" data-level="3">٣</button>
+          <button type="button" class="level-btn" data-level="4">٤</button>
+          <button type="button" class="level-btn" data-level="5">٥</button>
+          <button type="button" class="level-btn" data-level="6">٦</button>
+          <button type="button" class="level-btn" data-level="7">٧</button>
+          <button type="button" class="level-btn" data-level="8">٨</button>
+          <button type="button" class="level-btn" data-level="9">٩</button>
+          <button type="button" class="level-btn inferno" data-level="10" aria-label="المستوى ١٠ تحدّي ناري">١٠<span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-level="11" aria-label="المستوى ١١ تحدّي ناري">١١<span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-level="12" aria-label="المستوى ١٢ تحدّي ناري">١٢<span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-level="13" aria-label="المستوى ١٣ تحدّي ناري">١٣<span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-level="14" aria-label="المستوى ١٤ تحدّي ناري">١٤<span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-level="15" aria-label="المستوى ١٥ تحدّي ناري">١٥<span class="flame" aria-hidden="true">🔥</span></button>
+        </div>
+        <p class="hint inferno-hint">المستويات ١٠ إلى ١٥: تحدّي ناري</p>
+      </div>
+
+      <div class="choice-block">
+        <h2>أسلوب اللعب</h2>
+        <div class="seg" role="group" aria-label="أسلوب اللعب">
+          <button type="button" class="seg-btn active" data-style="challenge">تحدّي</button>
+          <button type="button" class="seg-btn" data-style="coop">تعاون</button>
+        </div>
+        <p class="hint" id="style-hint">تحدّي: أول فريق يصل إلى ٥ نقاط يفوز، مع وحوش ومكافآت.</p>
+      </div>
+
+      <div class="choice-block">
+        <h2>شكل الكورة</h2>
+        <div class="skins" role="group" aria-label="شكل الكورة">
+          <button type="button" class="skin-btn active" data-skin="smile" aria-label="كورة مبتسمة">
+            <span class="skin-preview smile"></span>
+            مبتسمة
+          </button>
+          <button type="button" class="skin-btn" data-skin="football" aria-label="كورة قدم">
+            <span class="skin-preview football">⚽</span>
+            قدم
+          </button>
+          <button type="button" class="skin-btn" data-skin="star" aria-label="كورة نجمة">
+            <span class="skin-preview skin-star" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18">
+                <polygon points="12,2 14.9,8.6 22,9.2 16.8,14 18.4,21 12,17.4 5.6,21 7.2,14 2,9.2 9.1,8.6" fill="#f0c14a"/>
+              </svg>
+            </span>
+            <span class="skin-label">نجمة</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="choice-block" id="difficulty-block">
+        <h2>صعوبة الكمبيوتر</h2>
+        <div class="seg" role="group" aria-label="صعوبة الكمبيوتر">
+          <button type="button" class="seg-btn" data-diff="easy">سهل</button>
+          <button type="button" class="seg-btn active" data-diff="medium">متوسط</button>
+          <button type="button" class="seg-btn" data-diff="hard">صعب</button>
+        </div>
+      </div>
+
+      <div class="modes" aria-label="طرق اللعب">
+        <button type="button" class="mode-card" data-mode="1v1">
+          <span class="mode-kicker">أونلاين · رمز ٤ أرقام</span>
+          <strong>واحد ضد واحد</strong>
+          <span>١ ضد ١ مع صديق</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="2v2">
+          <span class="mode-kicker">أونلاين · ٤ لاعبين</span>
+          <strong>اثنان ضد اثنان</strong>
+          <span>فريقان، كل لاعب بمضربه</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="1cpu">
+          <span class="mode-kicker">لعب فردي</span>
+          <strong>واحد ضد الكمبيوتر</strong>
+          <span>١ ضد الكمبيوتر</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="2cpu">
+          <span class="mode-kicker">أونلاين · لاعبان</span>
+          <strong>اثنان ضد الكمبيوتر</strong>
+          <span>٢ ضد الكمبيوتر</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="screen-online" class="screen" aria-label="الدخول إلى غرفة">
+      <button type="button" class="back-link" data-back="home">⟵ القائمة</button>
+      <h1 id="online-title">واحد ضد واحد</h1>
+      <p class="hero-sub" id="online-sub">أنشئ غرفة وأرسل الرمز لأصدقائك</p>
+      <div class="online-actions">
+        <button type="button" class="big-btn primary" id="btn-create">إنشاء غرفة</button>
+        <div class="join-box">
+          <label for="room-code">رمز الغرفة</label>
+          <input id="room-code" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="١٢٣٤" autocomplete="off" />
+          <button type="button" class="big-btn" id="btn-join">انضمام</button>
+        </div>
+      </div>
+      <p class="error" id="online-error" hidden></p>
+    </section>
+
+    <section id="screen-lobby" class="screen" aria-label="غرفة الانتظار">
+      <button type="button" class="back-link" data-back="home">⟵ القائمة</button>
+      <h1>غرفة اللعب</h1>
+      <div class="code-display">
+        <span>رمز الغرفة</span>
+        <strong id="lobby-code">----</strong>
+        <small>أعطِ هذا الرمز لأصدقائك</small>
+      </div>
+      <div class="lobby-meta" id="lobby-meta"></div>
+      <ul class="player-list" id="player-list"></ul>
+      <div class="choice-block host-only" id="lobby-host-controls">
+        <h2>اختيارات المضيف</h2>
+        <div class="seg" role="group" aria-label="أسلوب اللعب">
+          <button type="button" class="seg-btn" data-lobby-style="challenge">تحدّي</button>
+          <button type="button" class="seg-btn" data-lobby-style="coop">تعاون</button>
+        </div>
+        <div class="seg difficulty-lobby" id="lobby-diff" hidden>
+          <button type="button" class="seg-btn" data-lobby-diff="easy">سهل</button>
+          <button type="button" class="seg-btn" data-lobby-diff="medium">متوسط</button>
+          <button type="button" class="seg-btn" data-lobby-diff="hard">صعب</button>
+        </div>
+        <h2>المستوى</h2>
+        <div class="levels" id="lobby-levels" role="group" aria-label="مستوى الغرفة">
+          <button type="button" class="level-btn" data-lobby-level="1">١</button>
+          <button type="button" class="level-btn" data-lobby-level="2">٢</button>
+          <button type="button" class="level-btn" data-lobby-level="3">٣</button>
+          <button type="button" class="level-btn" data-lobby-level="4">٤</button>
+          <button type="button" class="level-btn" data-lobby-level="5">٥</button>
+          <button type="button" class="level-btn" data-lobby-level="6">٦</button>
+          <button type="button" class="level-btn" data-lobby-level="7">٧</button>
+          <button type="button" class="level-btn" data-lobby-level="8">٨</button>
+          <button type="button" class="level-btn" data-lobby-level="9">٩</button>
+          <button type="button" class="level-btn inferno" data-lobby-level="10">١٠<span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-lobby-level="11">١١<span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-lobby-level="12">١٢<span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-lobby-level="13">١٣<span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-lobby-level="14">١٤<span class="flame" aria-hidden="true">🔥</span></button>
+          <button type="button" class="level-btn inferno" data-lobby-level="15">١٥<span class="flame" aria-hidden="true">🔥</span></button>
+        </div>
+        <button type="button" class="auto-toggle active" id="lobby-auto" aria-pressed="true">تقدّم تلقائي في التعاون</button>
+      </div>
+      <p class="hint" id="lobby-wait">بانتظار الأصدقاء…</p>
+      <button type="button" class="big-btn primary" id="btn-start" disabled>ابدأ اللعب</button>
+    </section>
+
+    <section id="screen-game" class="screen game-screen" aria-label="ساحة اللعب">
+      <div class="hud" id="hud">
+        <button type="button" class="hud-btn" id="btn-menu" aria-label="القائمة">القائمة</button>
+        <div class="hud-key" title="الوقت">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <circle cx="8" cy="12" r="4.2" fill="#f0c14a" stroke="#c4921a" stroke-width="1.4"/>
+            <rect x="11" y="10.6" width="10" height="2.8" rx="1.2" fill="#f0c14a" stroke="#c4921a" stroke-width="1.2"/>
+            <rect x="17.2" y="13.2" width="1.8" height="3.2" rx=".6" fill="#f0c14a"/>
+            <rect x="20" y="13.2" width="1.8" height="2.4" rx=".6" fill="#f0c14a"/>
+          </svg>
+          <span id="hud-timer">99</span>
+        </div>
+        <div class="hud-score" id="hud-score">0 - 0</div>
+        <div class="hud-stage" id="hud-stage">المستوى ١</div>
+        <button type="button" class="hud-btn icon" id="btn-mute" aria-label="كتم الصوت">🔊</button>
+        <button type="button" class="hud-btn" id="btn-restart" aria-label="إعادة">إعادة</button>
+      </div>
+      <div class="stage-wrap">
+        <canvas id="game-canvas"></canvas>
+        <div class="banner" id="game-banner" hidden></div>
+        <div class="overlay" id="game-overlay" hidden>
+          <div class="overlay-card">
+            <h2 id="overlay-title">انتهت الجولة</h2>
+            <p id="overlay-text"></p>
+            <button type="button" class="big-btn primary" id="btn-rematch">العب مرة ثانية</button>
+            <button type="button" class="big-btn" id="btn-home">القائمة الرئيسية</button>
+          </div>
+        </div>
+      </div>
+      <p class="touch-hint">حرّك إصبعك يميناً ويساراً لتحريك المضرب</p>
+    </section>
+  </div>
+
+  <footer class="credit">صُنعت بواسطة عبدالعزيز نايف الزامل</footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/audio.js"></script>
+  <script src="/js/render.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
